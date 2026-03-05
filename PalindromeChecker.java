@@ -1,14 +1,61 @@
+import java.util.*;
+
 public class PalindromeChecker {
 
-    public static void main(String[] args) {
+    static boolean checker(String str){
 
-        System.out.println("===================================================");
-        System.out.println("|| Welcome to the PALINDROME CHECKER APPLICATION ||");
-        System.out.println("===================================================");
-        System.out.println("Version : 1.0");
-        System.out.println("Author : Harshal");
-        System.out.println("System Initialized Successfully");
-        System.out.println("Here You Can Check If The String Is Palindrome Or Not");
+        Deque<Character> dq = new LinkedList<>();
 
+        for(char c : str.toCharArray()){
+            dq.addLast(c);
+        }
+
+        while(dq.size() > 1){
+
+            if(dq.removeFirst() != dq.removeLast()){
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public static void main(String[] args){
+
+        Scanner sc = new Scanner(System.in);
+
+        while(true){
+
+            System.out.println("===================================================");
+            System.out.println("|| Welcome to the PALINDROME CHECKER APPLICATION ||");
+            System.out.println("===================================================");
+            System.out.println("Version : 1.0");
+            System.out.println("Author : Harshal");
+            System.out.println();
+
+            System.out.println("Press 'E' to Exit");
+            System.out.println("Or Press Any Key To Continue");
+
+            String input = sc.nextLine();
+
+            if(input.equalsIgnoreCase("E"))
+                break;
+
+            System.out.println("Enter the string to check");
+
+            String str = sc.nextLine();
+
+            boolean result = checker(str);
+
+            if(result)
+                System.out.println("The String is a Palindrome");
+            else
+                System.out.println("The String is not a Palindrome");
+
+            System.out.println();
+        }
+
+        System.out.println("Thanks For Using The App");
+        System.out.println("Exiting...");
     }
 }
