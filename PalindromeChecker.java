@@ -1,0 +1,14 @@
+public class PalindromeChecker {
+
+    public static void main(String[] args) {
+
+        System.out.println("===================================================");
+        System.out.println("|| Welcome to the PALINDROME CHECKER APPLICATION ||");
+        System.out.println("===================================================");
+        System.out.println("Version : 1.0");
+        System.out.println("Author : Harshal");
+        System.out.println("System Initialized Successfully");
+        System.out.println("Here You Can Check If The String Is Palindrome Or Not");
+
+    }
+}
